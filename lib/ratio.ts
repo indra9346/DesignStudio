@@ -1,0 +1,26 @@
+// Width divided by height of the built-in pictures, so the page can reserve the exact space.
+// Uploaded pictures are measured when they load.
+export const RATIO: Record<string, number> = {
+  '/img/b-desk.webp': 1.778,
+  '/img/b-kitchen.webp': 1.778,
+  '/img/b-living.webp': 1.778,
+  '/img/b-materials.webp': 1.778,
+  '/img/b-site.webp': 1.778,
+  '/img/b-stair.webp': 1.778,
+  '/img/bed-model.webp': 1.0,
+  '/img/bed-mood.webp': 1.448,
+  '/img/bed-render.webp': 1.0,
+  '/img/corner-2d-front.webp': 1.033,
+  '/img/corner-2d-side.webp': 0.751,
+  '/img/corner.webp': 0.801,
+  '/img/court-plan.webp': 1.597,
+  '/img/court.webp': 1.908,
+  '/img/elevation-ink.webp': 1.59,
+  '/img/founders.webp': 1.25,
+  '/img/side-day.webp': 1.59,
+  '/img/side-night.webp': 1.59,
+  '/img/side-sheet.webp': 1.0,
+  '/img/villa-angle.webp': 0.952,
+  '/img/villa-day.webp': 0.952,
+  '/img/villa-front.webp': 0.949,
+};

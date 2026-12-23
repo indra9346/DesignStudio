@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { CtaBand, Head, Kinetic, Page } from '@/components/Bits';
 import { Btn } from '@/components/Btn';
 import { CompareSlider } from '@/components/CompareSlider';
+import { Fit } from '@/components/Fit';
 import { EnquiryForm } from '@/components/Forms';
 import { PlumbHero } from '@/components/PlumbHero';
 import { Process } from '@/components/Process';
@@ -17,11 +18,12 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default async function Home() {
   const [projects, courses, s, words] = await Promise.all([getProjects(), getCourses(), getSettings(), getTestimonials()]);
   const bed = projects.find((p) => p.compares.length && p.category.includes('Interiors')) ?? projects.find((p) => p.compares.length);
+  const shots = projects.flatMap((p) => p.gallery).slice(0, 6);
   const tools = new Set(courses.flatMap((c) => c.topics).filter((t) => /autocad|sketchup|3ds|enscape|lumion|v-ray|d5|photoshop|revit|tekla|etabs|primavera/i.test(t))).size;
   return <Page>
     <PlumbHero /><Kinetic />
     <section className="sec wrap story">
-      <div className="story-pic" data-reveal="mask"><div data-parallax><Image src={s.foundersPhoto} alt="Two women reviewing drawings and material samples at a studio desk" fill sizes="(max-width: 900px) 92vw, 50vw" /></div></div>
+      <Fit className="story-pic" src={s.foundersPhoto} alt="Two women reviewing drawings and material samples at a studio desk" sizes="(max-width: 900px) 92vw, 36vw" />
       <div className="story-txt"><Head n="01" title="Two women, one dream, one strong vision" /><p className="lead">{s.founder1Name} and {s.founder2Name} dared to build something of their own: a studio where the people who draw your home also care for it on site, and teach others how it is done.</p><Link className="tlink" href="/about">Read our story</Link></div>
     </section>
     <section className="sec wrap"><Head n="02" title="Four ways we work with you" />
@@ -29,7 +31,7 @@ export default async function Home() {
         <Link href="/courses" className="svc-card" data-reveal="mask"><Image src="/img/b-desk.webp" alt="Drafting table with a house model, scale rulers and rolled drawings" fill sizes="(max-width: 760px) 92vw, 50vw" /><span className="svc-cap"><b>Training and courses</b><span>Learn the software and the thinking behind it.</span><em>Explore</em></span></Link></div>
     </section>
     <section className="sec wrap"><Head n="03" title="Homes with an identity"><Link className="tlink" href="/projects">See all projects</Link></Head><Suspense fallback={<div className="skel" />}><ProjectGrid projects={projects} /></Suspense></section>
-    {bed && <section className="sec wrap"><Head n="04" title="What we draw is what you get"><p>Drag across the room. On one side is our SketchUp model, on the other the final render.</p></Head><div data-reveal="mask"><CompareSlider c={bed.compares[0]} ratio="16/11" /></div></section>}
+    {bed && <section className="sec wrap show"><Head n="04" title="What we draw is what you get"><p>Drag across the room. On one side is our SketchUp model, on the other the final render.</p></Head><CompareSlider c={bed.compares[0]} /></section>}
     <section className="sec wrap"><Head n="05" title="From first line to front door" /><Process /></section>
     <section className="sec wrap why"><Head n="06" title="Why homeowners choose us" />
       <dl className="counts"><div><dt>founders lead the studio</dt><dd data-count="2">2</dd></div><div><dt>services under one roof</dt><dd data-count="4">4</dd></div><div><dt>design tools we teach</dt><dd data-count={tools}>{tools}</dd></div></dl>
@@ -43,7 +45,7 @@ export default async function Home() {
       {!words.length && <p className="note">We are a young studio and only publish real reviews. Worked with us? <Link className="tlink" href="/contact">Send us yours</Link></p>}
     </section>
     <section className="sec wrap"><Head n="08" title="From our Instagram"><a className="tlink" href={igLink(s)} target="_blank" rel="noopener noreferrer">Follow @{s.instagram}</a></Head>
-      <div className="insta">{projects.slice(0, 6).map((p) => <a key={p.slug} href={igLink(s)} target="_blank" rel="noopener noreferrer" aria-label={`${p.title}, open our Instagram`}><Image src={p.cover} alt="" fill sizes="(max-width: 760px) 46vw, 20vw" /></a>)}</div></section>
+      <div className="insta">{shots.map((g) => <a key={g.src} href={igLink(s)} target="_blank" rel="noopener noreferrer" aria-label={`${g.alt}. Open our Instagram`}><Image src={g.src} alt="" fill sizes="(max-width: 760px) 30vw, 16vw" /></a>)}</div></section>
     <CtaBand href="/tools" title="Curious what it could cost?" text="Set your area and finish level in the planner, or find your elevation style." label="Open the planner" />
     <section className="sec wrap" id="enquire"><EnquiryForm courses={courses.map((c) => c.title)} /></section>
   </Page>;
